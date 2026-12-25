@@ -1,0 +1,17 @@
+# custom catppuccin mocha themeing (what I use for my devices)
+
+[theme]
+base = "dark"
+primaryColor = "#cba6f7"          # Mauve
+backgroundColor = "#1e1e2e"       # Base
+secondaryBackgroundColor = "#181825"  # Mantle
+textColor = "#cdd6f4"             # Text
+font = "sans-serif"
+buttonRadius = "12px"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#181825"
+secondaryBackgroundColor = "#11111b"
+textColor = "#cdd6f4"

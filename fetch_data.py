@@ -9,8 +9,8 @@ URL = "https://disease.sh/v3/covid-19/countries/china,russia,canada,united state
 PARAMS = {}
 RECORDS_KEY = None                # the key that holds the list of records (None if the reply is already a list)
 
-RENAME = {"deathsPerOneMillion": "death_rate"}                       # ugly column name -> short column name
-KEEP = ["country","cases", "deaths", "death_rate"]                         # the columns you want, e.g. ["country", "continent", "cases"]
+RENAME = {"deathsPerOneMillion": "death_rate"}
+KEEP = ["country","cases", "deaths", "death_rate"]                         # the columns wanted , ["country", "continent", "cases"]
 MUST_HAVE = ["country"]                    # drop any row that is empty in these columns
 
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
@@ -38,7 +38,6 @@ def make_table(data, records_key):
 def tidy_data(df):
     """Rename, keep and clean the columns."""
     df = df.rename(columns=RENAME)
-    # Extra cleaning for your own data can go here (the earthquake example in Step 5 shows two lines).
     df = df[KEEP]
     df = df.dropna(subset=MUST_HAVE)
     return df

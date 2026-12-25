@@ -44,10 +44,14 @@ c3.metric(f"Highest {value}", df[value].max())
 
 # charts
 left, right = st.columns(2)
-left.subheader(f"Rows per {category}")
-left.bar_chart(df[category].value_counts())
-right.subheader(f"Average {value} per {category}")
-right.bar_chart(df.groupby(category)[value].mean())
 
-st.subheader(f"Every row: {value}")
-st.line_chart(df[value].reset_index(drop=True))
+left.subheader(f"Average {value} per {category}")
+avg = df.groupby(category)[value].mean().sort_values(ascending=False).head(15)
+left.bar_chart(avg)
+
+right.subheader(f"Top 15 {category} by {value}")
+top = df.sort_values(value, ascending=False).head(15).set_index(category)[value]
+right.bar_chart(top)
+
+st.subheader(f"Distribution of {value}")
+st.bar_chart(df[value].describe()[["mean", "50%", "max"]])
